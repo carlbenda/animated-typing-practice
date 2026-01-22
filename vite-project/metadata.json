@@ -1,0 +1,5 @@
+{
+  "name": "Animated Typing Practice",
+  "description": "An application to practice typing speed with real-time feedback and animated text flow. Users can type random words and see their Words Per Minute (WPM) and accuracy.",
+  "requestFramePermissions": []
+}

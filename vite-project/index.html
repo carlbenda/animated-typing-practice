@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Typing Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: '#282c34', // Dark background
+            subtle: '#7f848e',     // Dimmed text for upcoming/far words
+            main: '#d1d5db',       // Primary text color for typed content
+            primary: '#61afef',    // Accent color (caret, highlights in dark mode)
+            'primary-light': '#3b82f6', // Accent color for light mode (e.g. blue-500)
+            correct: '#98c379',    // Greenish for correct characters
+            incorrect: '#e06c75',  // Reddish for incorrect characters
+            neutral: { 
+              50: '#f9fafb',
+              100: '#f3f4f6',
+              200: '#e5e7eb',
+              300: '#d1d5db',
+              400: '#9ca3af',
+              500: '#6b7280',
+              600: '#4b5563',
+              700: '#374151',
+              800: '#1f2937',
+              900: '#111827',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Roboto Mono"', 'monospace'], 
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(-10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            caretBlink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            }
+          },
+          animation: {
+            fadeIn: 'fadeIn 0.5s ease-out',
+            caretBlink: 'caretBlink 1.0s infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif; 
+    }
+    .font-mono {
+      font-family: 'Roboto Mono', monospace;
+    }
+    /* Hide scrollbar for Webkit browsers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    /* Example light theme override classes if needed for body specific styles */
+    .light-theme-override {
+      /* background-color: #f3f4f6; text-color: #1f2937; */
+    }
+    .dark-theme-override {
+      /* background-color: #282c34; text-color: #d1d5db; */
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react": "https://esm.sh/react@^19.1.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-background text-main"> 
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
